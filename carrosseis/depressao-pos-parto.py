@@ -45,6 +45,7 @@ from motor.paletas import MARROM_TAN               # noqa: E402
 
 
 NOME = "depressao-pos-parto"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 E.usar_paleta(MARROM_TAN)
 E.usar_perfil("Anna Maoli", "@annamaoli",
@@ -52,15 +53,29 @@ E.usar_perfil("Anna Maoli", "@annamaoli",
 E.usar_fotos("fotos")
 
 
+def com_foto(nome, foco, base, blocos, **extra):
+    """Monta o slide com a foto, ou cai pro fundo liso se ela ainda nao existe.
+
+    Existe por causa do bloqueio de rede descrito no cabecalho: sem os bancos
+    de imagem, o carrossel precisa rodar mesmo sem foto nenhuma. Assim que o
+    arquivo aparecer em fotos/, o mesmo script passa a renderizar com foto,
+    sem editar uma linha.
+    """
+    if os.path.isfile(os.path.join(RAIZ, "fotos", nome)):
+        return {"foto": nome, "foco": foco, "base": base,
+                "blocos": blocos, **extra}
+    return {"foto": None, "base": 0, "blocos": blocos, **extra}
+
+
 SLIDES = [
  # ---- 1: capa. o numero na frente, em caixa cheia.
- {"foto": None, "base": 0,
-  "blocos": [
+ # alvo 0.36 joga o rosto pra cima e abre a metade de baixo pro texto.
+ com_foto("mae-noite.png", (0.50, 0.42, 1.04, 0.36), 108, [
     b("26% das mulheres", "caixa", tam=58, caps=True, lh=1.30, depois=10),
     b("após o parto têm", "caixa", tam=58, caps=True, lh=1.30, depois=10),
     b("depressão,", "caixa", tam=58, caps=True, lh=1.30, depois=10),
     b("saiba o porquê.", "caixa", tam=58, caps=True, lh=1.30),
- ]},
+ ], veu=0.12),
 
  # ---- 2: o numero aberto. o fio segura o bloco.
  {"foto": None, "base": 0, "regua": True, "recuo": 8,
@@ -73,13 +88,13 @@ SLIDES = [
  ]},
 
  # ---- 3: o porque. o slide que responde a capa.
- {"foto": None, "base": 0,
-  "blocos": [
+ # bloco alto: alvo 0.28 sobe o ponto de interesse pra sobrar altura embaixo.
+ com_foto("mae-quarto.png", (0.50, 0.44, 1.12, 0.28), 112, [
     b("NÃO É FALTA DE AMOR.", "branco",
       tam=54, caps=True, lh=1.34, depois=30),
     b("POR TRÁS APARECEM\n[[RENDA BAIXA]], GRAVIDEZ\nNÃO PLANEJADA, PARTO\nTRAUMÁTICO E VIOLÊNCIA\nDO PARCEIRO.", "branco",
       tam=54, caps=True, lh=1.34),
- ]},
+ ], veu=0.12),
 
  # ---- 4: a leitura do dado. desmonta o "vai passar".
  {"foto": None, "base": 0,
