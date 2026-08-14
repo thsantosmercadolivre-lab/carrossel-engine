@@ -1,0 +1,14 @@
+# PNGs gerados
+saida/*
+!saida/.gitkeep
+
+# candidatas baixadas do banco de imagem
+fotos/_candidatas/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
